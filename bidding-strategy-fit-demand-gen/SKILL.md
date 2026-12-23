@@ -44,7 +44,7 @@ Interface labels move between Google Ads releases. Where a name below does not m
 1. Read the weekly conversion volume before anything else. Almost every finding here follows from it.
 2. Check the conversion lag: a strategy that looks starved may simply be reading unfinished weeks.
 3. Confirm whether the campaign is limited by budget or by the target. They produce similar complaints and different fixes.
-4. Note when the target was last changed. Frequent target edits reset learning and produce the swing the user is describing.
+4. Note when the target was last changed. Results can move after each target edit, so frequent edits can produce the swing the user is describing. [Google's Demand Gen guide](https://support.google.com/google-ads/answer/16797388) advises small bid changes and waiting before you judge one.
 
 ## Analysis workflow
 

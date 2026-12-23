@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2] - 2026-12-23
+
+- `bidding-strategy-fit-demand-gen` no longer says that target edits reset learning.
+  Google's [Smart Bidding page](https://support.google.com/google-ads/answer/13020501) and its
+  [Demand Gen guide](https://support.google.com/google-ads/answer/16797388) describe this
+  differently, so the skill now says only what both support: results can move after an edit.
+
 ## [1.0.0] - 2026-08-15
 
 First release. Fifteen skills for Demand Gen and YouTube campaigns in Google Ads.
