@@ -1,5 +1,7 @@
 # 15 Claude Skills for Demand Gen and YouTube
 
+Full guide: [15 Claude Skills for Demand Gen and YouTube](https://adlume.co/blog/demand-gen-youtube-claude-skills/) on the AdLume blog.
+
 A pack of 15 production-ready Claude Skills for the Google Ads campaign type that spends across YouTube, Discover, Gmail and Display and reports it as one number by default. They cover where the money actually went, whether the views were attention, how much of the conversion count is exposure rather than action, creative coverage and winners, whether it found new customers, audience signal, overlap with your other campaigns, feed readiness, frequency, bid strategy fit, conversion lag, incrementality, landing page fit, and the weekly readout.
 
 Each skill is a self-contained `SKILL.md` with explicit triggers, required inputs, an analysis workflow, decision rules with unit-carrying thresholds, a worked example, an output format and guardrails. **Every threshold is labelled as a heuristic to recalibrate per account, never as a published Google rule**, because most of the numbers people quote for this campaign type are working figures rather than documentation.
