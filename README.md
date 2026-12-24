@@ -2,7 +2,14 @@
 
 Full guide: [15 Claude Skills for Demand Gen and YouTube](https://adlume.co/blog/demand-gen-youtube-claude-skills/) on the AdLume blog.
 
-A pack of 15 production-ready Claude Skills for the Google Ads campaign type that spends across YouTube, Discover, Gmail and Display and reports it as one number by default. They cover where the money actually went, whether the views were attention, how much of the conversion count is exposure rather than action, creative coverage and winners, whether it found new customers, audience signal, overlap with your other campaigns, feed readiness, frequency, bid strategy fit, conversion lag, incrementality, landing page fit, and the weekly readout.
+A pack of 15 production-ready Claude Skills for the Google Ads campaign type
+that can run across YouTube, Discover, Gmail, Maps and Google Display Network,
+subject to the ad group's compatible channels and account settings. They cover
+where the money actually went, whether the views were attention, how much of
+the conversion count is exposure rather than action, creative coverage and
+winners, whether it found new customers, audience signal, overlap with your
+other campaigns, feed readiness, frequency, bid strategy fit, conversion lag,
+incrementality, landing match and the weekly readout.
 
 Each skill is a self-contained `SKILL.md` with explicit triggers, required inputs, an analysis workflow, decision rules with unit-carrying thresholds, a worked example, an output format and guardrails. **Every threshold is labelled as a heuristic to recalibrate per account, never as a published Google rule**, because most of the numbers people quote for this campaign type are working figures rather than documentation.
 
@@ -15,7 +22,10 @@ Four of them refuse to answer under stated conditions rather than return somethi
 
 A fifth, the **money-split** skill, does something related rather than refusing: when the account cannot report the channel split it does not stop and does not guess either, it falls back to the read the account can support and says which of the two it ran.
 
-The channel list Google exposes has changed more than once and may differ in your account: some accounts show Shorts and YouTube in-stream and in-feed as separate selections, others fold them into one YouTube entry. Read your own campaign's channel controls rather than trusting any list, including this one. [HIPOTEZA — review 2026-11-15.]
+Demand Gen channel controls are at ad-group level. The available compatible
+channels can include All Google channels, or manual YouTube (in-stream,
+in-feed, Shorts), Discover, Gmail, Maps and Google Display Network. Read the
+current controls in the account before recommending a change.
 
 These skills read exports and hand back a decision. They do not need write access, they do not change campaigns, and they do not touch budgets.
 
@@ -55,7 +65,7 @@ cp -r demand-gen-youtube-skills/*-demand-gen demand-gen-youtube-skills/scripts ~
 
 ### Option B - Other Claude environments
 
-The skills are plain Markdown with YAML frontmatter. Paste the relevant `SKILL.md` into context when you want to use it.
+The skills are plain Markdown with YAML frontmatter. Paste the relevant `SKILL.md` into context when you want to use it. A skill that cites a file under `references/` or `scripts/` works best installed as a folder, so those files resolve; if you paste only the `SKILL.md`, paste the cited file too.
 
 ## How to use
 

@@ -116,6 +116,8 @@ What, and what it would take.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Cost per result rose 34%. The change log shows the budget rose 60% on the Tuesday, so the rise is reported as expected rather than as a finding. Two days sit inside the lag window and are marked filling. The one real hypothesis is that a new asset is absorbing impressions at a worse rate, with the asset-level split named as the check for next week. One decision goes to the human: hold the higher budget for a second week or revert, with the cost of each stated.
 
 ## Guardrails

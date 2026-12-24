@@ -6,16 +6,16 @@ in its own directory.
 
 ## What these skills are for
 
-Demand Gen spends across YouTube, Discover, Gmail and Display and reports one
-blended result by default, though the channel breakdown and the channel controls
-both exist for the operator who goes to find them. (Whether Shorts appears as its own
-selection or is folded into YouTube differs between accounts and has changed over
-time, so the pack tells readers to read their own channel controls rather than
-asserting a list. Do not "correct" this in either direction without a live
-account in front of you.) It counts views more than one way, and it credits conversions to
-people who never clicked. Most operator questions about this campaign type are
-therefore questions about the report rather than about the campaign, and that is
-what the pack answers first.
+Demand Gen can run across YouTube, Discover, Gmail, Maps and Google Display
+Network, subject to the ad group’s compatible channels and account settings.
+It reports one blended result by default; channel breakdown and ad-group channel
+controls are available for the operator to inspect. Shorts, YouTube in-stream,
+and in-feed placement labels can differ by the control shown in the account.
+Do not infer a particular account's eligible controls from this list. It counts
+views more than one way and may credit conversions to people who never clicked.
+Most operator questions about this campaign type are therefore questions about
+the report rather than about the campaign, and that is what the pack answers
+first.
 
 ## How they behave
 

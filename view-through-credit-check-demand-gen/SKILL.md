@@ -15,7 +15,7 @@ answer:
 |---|---|---|
 | Click-through | The person clicked the ad and converted | The base conversion count |
 | **Engaged-view** | The person watched roughly ten seconds or more, did not click, and converted within a few days | **Inside the headline conversion figure on Demand Gen and Video campaigns**, which is why the count looks large without matching traffic |
-| View-through | The person saw the ad, did not engage with it, and converted later | Usually a separate column, often excluded from the main count |
+| View-through | The person saw the ad, did not engage with it, and converted later | Always in its own column. **Also inside `Conversions` when the campaign has view-through conversion optimization turned on** |
 
 Engaged-view credit is the one people miss, because it is neither a click nor a
 classic view-through, and on this campaign type it is frequently the largest of the
@@ -23,19 +23,28 @@ three.
 
 🔴 **The arithmetic follows from where each one sits, and getting the direction wrong
 is worse than not splitting at all.** `Conversions` contains click-through **and**
-engaged-view. `View-through conv.` sits outside it, as its own additive column. So:
+engaged-view. Whether it also contains view-through depends on one campaign setting,
+view-through conversion (VTC) optimization. When it is on, Google counts the
+view-through conversions it bids on inside `Conversions` and still shows them in
+`View-through conv.`, so adding the two columns counts them twice. Segment
+`Conversions` by **Ad event type**: those conversions are the `Impression` row. So:
 
 ```
-click-through  =  Conversions  −  Engaged-view conversions
-total credited =  Conversions  +  View-through conv.
+impression part =  the Impression row of Conversions, 0 when VTC optimization is off
+click-through   =  Conversions  −  Engaged-view conversions  −  impression part
+total credited  =  Conversions  +  View-through conv.  −  impression part
 ```
 
-**Subtracting view-through from `Conversions` removes a quantity that was never in
-there.** It returns `Conversions` unchanged and labels it click-through, which is the
-exact mistake this skill exists to prevent, and an earlier version of this file made
-it in its own worked example. If the account does not expose an engaged-view column,
-you cannot compute click-through: report `Conversions` as **click-through plus
-engaged-view, unresolved**, and say so.
+Sources: Google Ads Help, [VTC optimized bidding for Demand Gen](https://support.google.com/google-ads/answer/16399666)
+and [About view-through conversions](https://support.google.com/google-ads/answer/16542520).
+The first page says new Demand Gen campaigns have the setting on by default, the second
+says it is off by default. Read the setting, never assume it.
+
+**Never subtract the whole `View-through conv.` column from `Conversions`.** That column
+also holds view-through conversions that were never in there. If the account does not
+expose an engaged-view column, or VTC optimization is on or unknown and you have no
+`Impression` row, you cannot compute click-through: report it as **unresolved**, and
+say which input is missing. Without the `Impression` row, total credited is unresolved too.
 
 ## Use this skill when
 
@@ -66,6 +75,7 @@ one owns it rather than leaving the reader to guess:
 Minimum useful data:
 
 - Google Ads report with the conversion columns split out.
+- Whether VTC optimization is on for the campaign, and if it is, `Conversions` segmented by Ad event type.
 - Spend and the conversion action being counted.
 - Business-recorded conversions for the same closed range.
 
@@ -79,16 +89,17 @@ Recommended additional data:
 
 1. In Google Ads, open the campaign report and use the column picker, not a default view.
 2. Under Conversions, add: `Conversions`, `All conv.`, `View-through conv.` and `Engaged-view conversions`. On many accounts the last two are not shown by default and their absence is the reason people think the split is unavailable.
+   Then open the campaign settings, `Conversions Optimization`, and note whether "Include view-through conversions" is checked. If it is, or if it was at any point in the range, add Segments > Conversions > `Ad event type` and note the `Impression` row.
 3. Set the date range to a closed period. Nothing here works on an open range.
 4. Export at campaign level, and repeat for one click-driven campaign in the same account as a contrast.
 5. **The trap:** `Conversions` and `All conv.` are different columns and on this campaign type the gap between them is routinely large. Note which one every figure in your analysis came from, and say so in the output. Subtracting the wrong pair produces a click-through figure that silently includes engaged-view credit.
 
 ## Confirm this in the account before you subtract anything
 
-This skill rests on one claim: that engaged-view credit is counted inside the
-`Conversions` column while view-through credit sits outside it. On most accounts
-that holds. It is not a law of physics, it is a consequence of how the account's
-conversion actions are configured, so confirm it here rather than assuming it.
+This skill rests on two claims: that engaged-view credit is counted inside the
+`Conversions` column, and that view-through credit is inside it only when VTC
+optimization is on. Both depend on how the campaign and the account's conversion
+actions are configured, so confirm them here rather than assuming them.
 
 1. Open the conversion actions list in the account's settings.
 2. For each action you care about, note whether it is marked primary, and what
@@ -114,7 +125,7 @@ at all.
 
 ## Before analysis
 
-1. Read the conversion window off the account. A long window with view-through credit will claim a lot by construction.
+1. Read the conversion window and the VTC optimization setting off the account. A long window with view-through credit will claim a lot by construction.
 2. Confirm which conversion action is being counted and whether it is the one the business cares about.
 3. Confirm the range is closed.
 4. Note that view-through credit is not fraud. It is a modelling choice, and the question is what to bet on it.
@@ -134,9 +145,9 @@ Every threshold is a starting heuristic, not a Google rule. Recalibrate per acco
 
 | Verdict | Criteria |
 |---|---|
-| Comparable to click campaigns | Click-through is 75% or more of **total credited** [heuristic], where total credited is `Conversions + View-through conv.` — state the denominator in the output, because the two candidate denominators differ by nearly a factor of two |
+| Comparable to click campaigns | Click-through is 75% or more of **total credited** [heuristic], where total credited is `Conversions + View-through conv. − impression part` — state the denominator in the output, because the two candidate denominators differ by nearly a factor of two |
 | Report both numbers | Click-through 40% up to but not including 75% of total credited |
-| Do not compare this to Search | Click-through under 40% of total credited, OR click-through below what the business can independently see, OR **the account cannot separate engaged-view credit at all**, in which case click-through is unknown rather than low |
+| Do not compare this to Search | Click-through under 40% of total credited, OR click-through below what the business can independently see, OR **the account cannot separate engaged-view credit, or the impression part when VTC optimization is on**, in which case click-through is unknown rather than low |
 
 Comparison rule: never put a Demand Gen cost per conversion next to a Search cost per conversion without stating the view-through share of each. The two numbers answer different questions and the comparison is the single most common way this campaign type gets misjudged.
 
@@ -153,8 +164,9 @@ Comparable, report both, or not comparable.
 | Measure | Click-through | Engaged-view | View-through | Total credited |
 |---|---:|---:|---:|---:|
 
-State which column each figure came from. Where engaged-view is unavailable, put
-`unresolved` in the click-through cell rather than a number.
+State which column each figure came from and whether VTC optimization is on, off or
+unknown. Where engaged-view or a needed `Impression` row is unavailable, put
+`unresolved` in the cells that depend on it rather than a number.
 
 ### Cost per conversion, both ways
 
@@ -170,16 +182,20 @@ Whether the account exposed the split at all.
 
 ## Practical example
 
-Demand Gen reports 94 in `Conversions` at 21 cost per conversion, so spend on the range is 1,974. `View-through conv.` shows 72 in its own column. The engaged-view segment splits the 94 into 58 engaged-view and 36 click-through.
+Illustrative made-up case, not a real account.
+
+Demand Gen reports 94 in `Conversions` at 21 cost per conversion, so spend on the range is 1,974. `View-through conv.` shows 72 in its own column and `Engaged-view conversions` shows 58. VTC optimization is off, so the impression part is 0.
 
 Work it in this order, because the direction is the whole point:
 
-- click-through = `Conversions` minus engaged-view = 94 - 58 = **36**. It is never `Conversions` minus view-through, because view-through was never inside `Conversions` to begin with. Subtracting it removes something that was never in the total and hands back a click-through figure that is too small by exactly the engaged-view count.
-- total credited = `Conversions` plus `View-through conv.` = 94 + 72 = **166**
+- click-through = 94 - 58 - 0 = **36**
+- total credited = 94 + 72 - 0 = **166**
 - click-through share = 36 / 166 = **22%**, which is under the 40% line
 - click-through cost per conversion = 1,974 / 36 = **54.83**, against the 21 the platform reports
 
-Search in the same account runs at 4% view-through. Business orders are flat week on week. Output: not comparable to Search, plan on 54.83 rather than 21, and the recommendation is a lift test rather than a scale or a pause.
+The same columns with VTC optimization **on** and 20 in the `Impression` row give a different answer: click-through = 94 - 58 - 20 = **16**, total credited = 94 + 72 - 20 = **146**, share 16 / 146 = **11%**, cost per click-through conversion 1,974 / 16 = **123.38**. Skipping the setting would have counted those 20 twice and called them clicks.
+
+Back to the first case. Search in the same account runs at 4% view-through. Business orders are flat week on week. Output: not comparable to Search, plan on 54.83 rather than 21, and the recommendation is a lift test rather than a scale or a pause.
 
 ## Guardrails
 

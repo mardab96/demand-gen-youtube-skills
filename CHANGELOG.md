@@ -1,11 +1,26 @@
 # Changelog
 
+## [1.0.3] - 2026-12-24
+
+- `view-through-credit-check-demand-gen` counted some conversions twice. When a campaign has
+  view-through conversion optimization on, Google already puts those conversions inside
+  `Conversions` ([Google](https://support.google.com/google-ads/answer/16399666)). The skill now
+  asks for that setting first and takes them out of the sum. Its example shows both cases.
+- `conversion-lag-read-demand-gen` and `bidding-strategy-fit-demand-gen` now follow the same rule.
+- Both helpers leave out a `Total` row and say so. Before, `baseline_spread.py` read it as one
+  more week and could answer "do not run" for a steady account.
+
 ## [1.0.2] - 2026-12-23
 
-- `bidding-strategy-fit-demand-gen` no longer says that target edits reset learning.
+- `bidding-strategy-fit-demand-gen` now says that results can move after a target edit.
   Google's [Smart Bidding page](https://support.google.com/google-ads/answer/13020501) and its
-  [Demand Gen guide](https://support.google.com/google-ads/answer/16797388) describe this
-  differently, so the skill now says only what both support: results can move after an edit.
+  [Demand Gen guide](https://support.google.com/google-ads/answer/16797388) describe the effect
+  on learning differently, so the skill says only what both support.
+
+## [1.0.1] - 2026-10-12
+
+- 14 worked examples labelled as illustrative; paste note added to the README.
+- Lag helper now reads decimal-comma values correctly and labels observed conversion volume as descriptive rather than a sample-adequacy pass.
 
 ## [1.0.0] - 2026-08-15
 

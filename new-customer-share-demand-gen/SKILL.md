@@ -23,6 +23,8 @@ Minimum useful data:
 - Campaign report with conversions and conversion value for the closed range.
 - New versus returning customer split from the shop or CRM for the same range.
 - Total customers acquired in the range, from the business.
+- For a campaign-level verdict: campaign-level new-customer attribution, or an
+  explicitly defined cohort-level estimate labeled as such.
 
 Recommended additional data:
 
@@ -61,9 +63,9 @@ Every threshold is a starting heuristic, not a Google rule. Recalibrate per acco
 
 | Verdict | Criteria |
 |---|---|
-| Doing its job | New-customer share of campaign conversions above roughly 60% [heuristic], and total customers acquired rose alongside the spend |
-| Mixed | New-customer share 30-60%, OR total customers flat while orders rose |
-| Not doing its job | New-customer share under roughly 30%, OR existing customers are not excluded and the repeat share matches the account baseline |
+| Doing its job | Measured campaign-level new-customer share above roughly 60% [heuristic], and total customers acquired rose alongside the spend |
+| Mixed | Measured campaign-level new-customer share 30-60%, OR total customers flat while orders rose |
+| Not doing its job | Measured campaign-level new-customer share under roughly 30%, OR existing customers are not excluded and the repeat share matches the account baseline |
 
 Exclusion rule: before calling a campaign bad at finding new people, check whether it was ever told to. A prospecting campaign without a customer exclusion is buying repeat orders by design and the fix is one setting, not a pause.
 
@@ -94,11 +96,22 @@ Whether the split was measured or estimated, and what that costs in confidence.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Campaign reports 88 conversions at a spend of 5,280, so cost per conversion is 60.
 
-The shop attributes 37 of those to customers with no prior order, giving a **new-customer share of 42%** and a cost per new customer of 5,280 / 37 = **143**, which is 2.4 times cost per conversion. That multiple is not a separate fact; it is 1 divided by the new-customer share, and stating both keeps the arithmetic checkable.
+The shop supplies a cohort-level estimate that 37 campaign-reported conversions
+were customers with no prior order, giving an **estimated new-customer share of
+42%** and an estimated cost per new customer of 5,280 / 37 = **143**, which is
+2.4 times cost per conversion. That multiple is not a separate fact; it is 1
+divided by the estimated new-customer share, and stating both keeps the
+arithmetic checkable.
 
-Total new customers across all channels rose from 44 to 61 between equal windows, so 17 is the most the whole account can claim as growth, against this campaign alone claiming 37. That gap is the finding: the campaign is largely converting people other channels would also have reached.
+Total new customers across all channels rose from 44 to 61 between equal
+windows, so 17 is the most the whole account can claim as growth. The 37
+campaign-reported figure and the 17 account-wide growth cannot identify which
+other channels would have reached the same people. The gap limits confidence;
+it does not prove overlap.
 
 First-order value for the new cohort sits 18% below the account average.
 

@@ -101,6 +101,8 @@ What the account could not report.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Campaign reports 6.9 million impressions and 412,000 engaged views, so the engaged-view share is 6.0% and clicks are 0.4% of engaged views. Two of four assets are 90 seconds and carry most of the impressions.
 
 Verdict: **weak attention**, not "not attention" — 6.0% sits in the 5-10% band, above the 5% floor. The click rate is not read at campaign level at all, because the first test did not clear 10%.

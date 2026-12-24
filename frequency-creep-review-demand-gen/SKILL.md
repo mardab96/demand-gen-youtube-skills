@@ -34,7 +34,9 @@ Recommended additional data:
 
 Interface labels move between Google Ads releases. Where a name below does not match what you see, the report is still the one described.
 
-1. Open the campaign report and segment by week, over at least six weeks, which is this skill's floor; eight gives the comparisons more room.
+1. Open the campaign report and segment by week. After the last budget change,
+   nine weeks is the floor for a saturation verdict; more gives the comparisons
+   room.
 2. Add: `Impressions`, the reach or unique-users column, the average impressions per user column, and `Avg. CPM`.
 3. Note every budget change and its date. Change history is a separate view and you will need it.
 4. **The trap:** reach and unique users do not sum across weeks, because the same person appears in several of them. If you build a total by adding the weekly column you will invent a number larger than your audience.
@@ -67,7 +69,7 @@ Every shape carries a tolerance, because "stable" and "flat" without a number me
 
 | Order | Verdict | Criteria |
 |---:|---|---|
-| 1 | Unresolved | Fewer than six weeks of data after the last budget change. Nothing below is readable until this clears |
+| 1 | Unresolved | Fewer than nine weeks of data after the last budget change. Nothing below is readable until this clears |
 | 2 | Saturation | Frequency up more than 25% [heuristic] while reach is within 10% or falling, sustained 3+ weeks |
 | 3 | Fatigue | Result rate per impression down more than 20% while both frequency and reach change by 15% or less |
 | 4 | Auction pressure | Cost per thousand impressions up more than 20% while frequency change is 15% or less |
@@ -113,11 +115,22 @@ Whether reach was reported or inferred.
 
 ## Practical example
 
-Six weeks of data. Frequency moves 1.9 to 3.4 while weekly reach falls 12%, cost per thousand impressions is flat and result rate per impression is unchanged. Budget rose 40% in week two. Test 1 fires and stops everything else: six weeks total with the budget rising in week two leaves roughly four weeks after the change, and the window rule needs six. Verdict: **Unresolved**.
+Illustrative made-up case, not a real account.
 
-The shape looks like saturation — frequency up 79%, reach down 12%, held three weeks — and an earlier draft of this example reported it as such. It is not available yet. Say what the shape suggests, say the window is too short to claim it, and name the date the series becomes readable. Two more weeks of stable budget settle it.
+Six weeks of data. Frequency moves 1.9 to 3.4 while weekly reach falls 12%,
+cost per thousand impressions is flat and result rate per impression is
+unchanged. Budget rose 40% in week two. Test 1 fires and stops everything else:
+the post-change window is well short of nine weeks. Verdict: **Unresolved**.
 
-Had the window cleared, the reading would have been with the series split at the budget change so the first fortnight is excluded, and audience expansion recommended ahead of any new creative.
+The shape looks like saturation — frequency up 79%, reach down 12%, held three
+weeks — and an earlier draft of this example reported it as such. It is not
+available yet. Say what the shape suggests, say the window is too short to
+claim it, and name the date the series becomes readable. Five more weeks of
+stable budget settle it.
+
+Had the window cleared, the reading would have been with the series split at
+the budget change so the first fortnight is excluded, and audience expansion
+recommended ahead of any new creative.
 
 ## Guardrails
 

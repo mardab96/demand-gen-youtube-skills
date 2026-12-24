@@ -50,7 +50,7 @@ Interface labels move between Google Ads releases. Where a name below does not m
 1. For each day in the overlap, compare the value at first pull against the later pull.
    **Run `../scripts/lag_curve.py early.csv late.csv --as-of YYYY-MM-DD` rather than doing this by eye.** It owns none of the thresholds, it implements the ones in this file, and it exists because matching two CSVs day by day is where a manual read silently misaligns rows. Its output is the fill curve, the flattening day and the waiting rule.
 2. Compute the share of the final figure visible by AGE, meaning how old each day was when the early pull was taken. One pull over a seven-day range gives you seven ages at once: the last day of the range was one day old, the first was seven. That is the fill curve, and `--as-of` is required precisely because without the pull date those ages are unknowable. Averaging days of different ages into one number overstates the day-one share, which shortens the waiting rule in the same direction as the premature pause this skill exists to prevent.
-3. Where possible, compute the curve separately for each credit type the account exposes: click-through, engaged-view and view-through. They fill on different schedules, and Demand Gen carries engaged-view credit inside the headline count, so a single blended curve hides the fastest and the slowest signal at once.
+3. Where possible, compute the curve separately for each credit type the account exposes: click-through, engaged-view and view-through. They fill on different schedules, and Demand Gen carries engaged-view credit inside the headline count, plus view-through credit when VTC optimization is on, so a single blended curve hides the fastest and the slowest signal at once.
 4. Identify the day the curve flattens.
 5. Convert it into a waiting rule expressed in days.
 6. Re-read any decision taken inside the unfinished window and say whether it would still hold.
@@ -77,7 +77,7 @@ that matches.
 
 | Verdict | Criteria |
 |---|---|
-| Judge after 14 days | Under 40% visible at day one [heuristic], OR view-through credit is more than half of total credited (`Conversions + View-through conv.`), OR the sale needs a human step such as a call, a quote or a viewing |
+| Judge after 14 days | Under 40% visible at day one [heuristic], OR view-through credit is more than half of total credited (worked out as in `view-through-credit-check-demand-gen`, so nothing is counted twice when VTC optimization is on), OR the sale needs a human step such as a call, a quote or a viewing |
 | Judge after 7 days | 40% up to but not including 70% visible at day one |
 | Judge after 2-3 days | 70% or more visible at day one |
 
@@ -107,11 +107,19 @@ Whether the curve is measured or estimated.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Two pulls a week apart show 38% of the final figure visible at day one and 71% at day three, with view-through filling considerably later than click-through.
 
-Verdict: **judge after 14 days**, not seven. 38% is below the 40% line, and the view-through clause points the same way, so both criteria in that row fire. An earlier draft of this example said seven days, which its own table forbids.
+Verdict: **judge after 14 days**, not seven. 38% is below the 40% line, so the
+first criterion in that row fires. The supplied information does not establish
+the view-through criterion. An earlier draft of this example said seven days,
+which its own table forbids.
 
-A campaign cut on its second day at a cost per result of 61 would have settled near 32. The cut is flagged for reversal, and cost per engaged view is proposed as the leading indicator for calls that genuinely cannot wait fourteen days.
+A campaign cut on its second day at a cost per result of 61 has no stated
+settled cost in this example. The cut is flagged for review against the
+measured curve, and cost per engaged view is proposed as the leading indicator
+for calls that genuinely cannot wait fourteen days.
 
 ## Guardrails
 

@@ -15,13 +15,13 @@
 
 The arithmetic, which is the point of this example: `Conversions` on the Demand Gen
 row is 94 and already contains the 58 engaged-view conversions, so click-through is
-94 − 58 = **36**. View-through sits outside that column, so total credited is
-94 + 72 = **166**.
+94 − 58 = **36**. VTC optimization is off on this campaign, so view-through sits
+outside that column and total credited is 94 + 72 = **166**.
 
 **Subtracting view-through from `Conversions` would have given 22 and called it
 click-through.** That is wrong in both directions at once: it removes a quantity that
 was never in the 94, and it leaves the engaged-view credit inside. An earlier version
-of this example did exactly that, which is why the skill now states the two formulas
+of this example did exactly that, which is why the skill now states the formulas
 before anything else.
 
 ### Cost per conversion, three ways

@@ -119,13 +119,21 @@ def read(path):
             if not d:
                 dropped += 1
                 continue
+            if d.casefold() in ("total", "totals", "grand total") or d.casefold().startswith("total:"):
+                print(f"NOTE: totals row left out of {path}: {d}", file=sys.stderr)
+                continue
 
             def num(key):
                 if key not in found:
                     return None
-                raw = (r.get(found[key]) or "").strip().replace(",", "")
+                raw = (r.get(found[key]) or "").strip()
                 if raw == "":
-                    return 0.0
+                    return None
+                if "," in raw and "." not in raw:
+                    fractional = raw.rsplit(",", 1)[1]
+                    raw = raw.replace(",", ".") if len(fractional) <= 2 else raw.replace(",", "")
+                else:
+                    raw = raw.replace(",", "")
                 try:
                     return float(raw)
                 except ValueError:
@@ -285,8 +293,12 @@ def main(early_path, late_path, as_of):
     print()
 
     if e_dropped or l_dropped:
-        print(f"Note: {e_dropped + l_dropped} row(s) had unreadable numbers and were skipped.\n")
-
+        print(
+            f"STOP: {e_dropped + l_dropped} row(s) had unreadable dates or required "
+            "conversion values; they were not treated as zero or silently skipped.",
+            file=sys.stderr,
+        )
+        return 2
     multi = max([r["_rows"] for r in list(early.values()) + list(late.values())] or [1])
     if multi > 1:
         print(f"Note: some dates appear on up to {multi} rows, so this export carries a "
@@ -427,8 +439,13 @@ def main(early_path, late_path, as_of):
     youngest = min(curve)
     day_one = curve[youngest]
     shape, plateau = fill_shape(curve)
+    final_conversions = sum(final for _, _, final in main_pairs)
     print(f"\nShare visible at {youngest} day(s) old: {day_one:.0%}")
     print(f"Shape of the curve: {shape}")
+    print(
+        f"Observed final conversions across the {len(main_pairs)} usable daily rows: "
+        f"{final_conversions:.1f}; this is descriptive, not a sample-adequacy pass."
+    )
     band = waiting_rule(day_one)
     if plateau is not None:
         print(f"Waiting rule: judge after {plateau} days -- MEASURED. The curve reached "

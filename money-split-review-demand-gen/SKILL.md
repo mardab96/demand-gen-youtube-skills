@@ -1,15 +1,20 @@
 ---
 name: money-split-review-demand-gen
-description: Breaks a Google Ads Demand Gen campaign down by channel across YouTube, Discover, Gmail and Display, because the campaign reports one blended result by default even though the channels can be reported and controlled separately. Use before scaling, when results move without a change, when a campaign looks fine and feels wrong, or when cheap impressions arrive in volume and nothing follows.
+description: Breaks a Google Ads Demand Gen campaign down by channel across
+YouTube, Discover, Gmail, Maps and Google Display Network, subject to the ad
+group's compatible channels and account settings. Use before scaling, when
+results move without a change, when a campaign looks fine and feels wrong, or
+when cheap impressions arrive in volume and nothing follows.
 ---
 
 # Where Your Money Actually Went - Demand Gen
 
 ## Use this skill when
 
-One campaign spent across four channels - YouTube, Discover, Gmail and Display - and reported a single number.
-
-Whether short-form appears as its own row and its own switch, or sits inside a single YouTube entry, differs between accounts. Check your campaign's own channel controls before concluding a row is missing. [HIPOTEZA — review 2026-11-15.]
+One campaign can spend across YouTube, Discover, Gmail, Maps and Google Display
+Network and report a single blended number. Channel compatibility varies by ad
+type, audience and account setting; read the ad group's current controls before
+assuming any row should exist.
 
 Common user requests:
 
@@ -43,7 +48,9 @@ Recommended additional data:
 
 Interface labels move between Google Ads releases. Where a name below does not match what you see, the report is still the one described.
 
-1. Open the campaign, then the channel or placement breakdown for it. Interface labels for this view move between releases; you are looking for the report that lists YouTube, Discover, Gmail and Display as separate rows rather than one campaign total.
+1. Open the campaign, then the channel or placement breakdown for it. Interface
+   labels move between releases; look for the report that lists the compatible
+   channels as separate rows rather than one campaign total.
 2. Add, at minimum: `Cost`, `Impressions`, `Clicks`, `Conversions` and `Conv. value`. Without cost and conversions on the same rows there is no gap to measure.
 3. Set a closed date range with no format-mix change inside it. A campaign that gained a new asset shape mid-range will show a split that describes the change, not the campaign.
 4. Separately, open the campaign settings and note which channels are switched on. An enabled channel taking no spend and a disabled channel look identical in a report that only lists what spent.
@@ -53,8 +60,11 @@ Interface labels move between Google Ads releases. Where a name below does not m
 
 1. Pull the channel-level report. Confirm which channels the campaign is set to use, and which of those actually took spend — a channel enabled and unused is a different finding from one disabled.
 2. Confirm the date range is closed.
-3. **Check the campaign's channel controls before anything else.** Demand Gen exposes channel selection — YouTube, Discover, Gmail and Display — so what you find here turns into a channel decision, a creative decision, or both. This is the lever, and it is in the campaign settings.
-   ⚠️ Confirmed present by the account owner on 2026-08-14. An earlier version of this skill was written on the assumption that no such control existed and that the split was usually unavailable; that assumption was wrong and shaped the whole file. If you are working in an account or market where the controls are not present, the fallback read below still applies, but treat it as the exception rather than the expected case.
+3. **Check the ad group's channel controls before anything else.** Demand Gen
+   can expose All Google channels, or compatible manual selections for YouTube
+   (in-stream, in-feed, Shorts), Discover, Gmail, Maps and Google Display
+   Network. What the account shows turns into a channel decision, a creative
+   decision, or both; do not presume every selection is compatible.
 4. Check whether the campaign changed format mix in the range. That moves the split on its own.
 
 ## Analysis workflow
@@ -113,6 +123,8 @@ Creative mix, exclusion, or accept, with the reason.
 Which surfaces the account could not report, and what that blocks.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 A campaign spends 71% on one surface that returns 12% of conversions, a gap of 59 points. The creative set is three vertical videos and no landscape or square assets. Verdict: **act on the split** — 59 points is well above the 35-point line; an earlier draft of this example called it watch it. No exclusion recommended even so, and the first move is adding landscape and square assets so the campaign has somewhere else to spend, with a re-read in two weeks.
 

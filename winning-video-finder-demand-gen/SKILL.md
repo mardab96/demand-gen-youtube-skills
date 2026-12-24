@@ -83,7 +83,7 @@ Brief rule: describe the winner by what it does, not by its file name. "A person
 
 ### Winner verdict
 
-Clear winner, no winner yet, or delivery artefact.
+Clear winner, winner unproven, no winner yet, or delivery artefact.
 
 ### Asset table
 
@@ -103,6 +103,8 @@ What to make more of, in a form a creator can act on.
 Assets to stop, and assets that were never really tested.
 
 ## Practical example
+
+Illustrative made-up case, not a real account.
 
 Six assets. Test 1: one asset carries **74%** of impressions at a cost per result 6% off the campaign average, so it fires the delivery-artefact rule and is excluded.
 

@@ -103,6 +103,8 @@ Ranked by items unlocked.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Feed submits 1,240 items against a catalogue of 1,900. Of those, 812 are active, which is **43% of the intended catalogue** and puts the feed in the "not ready" band on its own. One disapproval reason accounts for 310 blocked items, which is **25% of what was submitted and 16% of the intended catalogue** — both denominators stated, because the guardrail at the bottom of this skill forbids a bare percentage and an earlier draft of this example broke it.
 
 Two of the ten spot-checked prices are stale by one promotional cycle.

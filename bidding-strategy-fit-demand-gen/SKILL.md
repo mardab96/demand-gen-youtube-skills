@@ -37,7 +37,7 @@ Interface labels move between Google Ads releases. Where a name below does not m
 1. Open the campaign report over the trailing 30 days, and again segmented by week over the same period.
 2. Add: `Conversions`, `Conv. value`, `Cost / conv.` and `Cost`. The weekly segment is what tells you whether the volume is stable or merely large on average.
 3. Note the current bid strategy and every edit made to its target, with dates.
-4. **The trap:** the `Conversions` column on this campaign type includes engaged-view credit, so the volume you are checking against the floor is not all click-driven. A campaign that looks like it clears 50 on click behaviour alone may not.
+4. **The trap:** the `Conversions` column on this campaign type includes engaged-view credit, and view-through credit when VTC optimization is on, so the volume you are checking against the floor is not all click-driven. A campaign that looks like it clears 50 on click behaviour alone may not.
 
 ## Before analysis
 
@@ -116,6 +116,8 @@ The volume at which to change strategy, stated as a number.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Campaign bids to target CPA at a target 45% below anything it has recorded, on **41 conversions in the trailing 30 days**, with the target edited three times in five weeks.
 
 Verdict: **bid to conversions without a target**. 41 sits in the middle band, so the strategy itself is not the problem; the target is. It is named as a throttle rather than a goal and removed, editing is stopped for four weeks, and the move-up condition to a target is set at a sustained figure above 50 in the trailing 30 days.
@@ -126,5 +128,7 @@ Had the campaign been at 11 in thirty days rather than 41, the recommendation wo
 
 - Do not recommend a value strategy where conversion values are a repeated default.
 - Do not diagnose starvation without checking conversion lag first.
-- Do not recommend a strategy change and a target change in the same week.
+- Do not make separate strategy and target adjustments in the same week. When
+  moving from target CPA to Maximize Conversions, removing the target is part of
+  that one strategy transition; do not then make a separate target edit.
 - Do not present the volume threshold as a published rule. It is a working figure.

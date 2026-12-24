@@ -48,9 +48,9 @@ Interface labels move between Google Ads releases. Where a name below does not m
 
 | Type | Ratios that matter | Why it matters here |
 |---|---|---|
-| Image | 1.91:1 landscape, 1:1 square, 4:5 portrait | Missing 1:1 or 4:5 narrows feed and vertical surfaces sharply |
-| Video | 16:9 landscape, 9:16 vertical, 1:1 square | Vertical-only sets concentrate on short-form by construction; landscape-only sets never reach it at all |
-| Logo | 1:1, and 4:1 landscape where the format asks for it | Absence blocks some layouts entirely rather than degrading them |
+| Image | 1.91:1 horizontal and 1:1 square required; 4:5 portrait optional | Missing a required image format needs resolution; missing 4:5 can limit coverage |
+| Video | 16:9 landscape, 9:16/4:5 vertical, and 1:1 square are optional coverage formats | Missing optional video formats can limit available creative coverage, not by itself eligibility |
+| Logo | 1:1, and 4:1 landscape where the format asks for it | Confirm the current applicable specification before calling absence an eligibility block |
 
 Treat headline and description counts as part of coverage too: a format with one headline has no rotation and behaves like a single asset.
 2. Check for policy-limited or rejected assets before concluding anything is missing; a rejected asset looks identical to an absent one in delivery.
@@ -116,11 +116,23 @@ What the account did not expose, such as asset-level performance.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Campaign has four 9:16 videos, no 1:1, no 16:9 and no images at all. Two of the four videos are policy-limited, so the campaign has **two working assets, not four**, and both are the same shape.
 
-Verdict: **coverage is blocking delivery** — five ratios from the inventory are absent entirely. Count them against the table above rather than from memory: image 1.91:1, image 1:1, image 4:5, video 16:9 and video 1:1. Logo coverage is unstated in this example, which is its own finding and goes in the missing-data section rather than being assumed present.
+Verdict: **coverage needs completion**, not an eligibility-block claim — five
+formats from the inventory are absent entirely. Confirm the current applicable
+specification before treating any absence as a delivery block. Count them
+against the table above rather than from memory: image 1.91:1, image 1:1,
+image 4:5, video 16:9 and video 1:1. Logo coverage is unstated in this
+example, which is its own finding and goes in the missing-data section rather
+than being assumed present.
 
-Production list, ranked by what each unlocks rather than by effort: two 16:9 videos first, since landscape video is the shape this campaign cannot reach at all; then 1:1 and 4:5 statics; then 1.91:1 landscape statics and a 1:1 video. Replacing the two policy-limited verticals comes after all of that, because the campaign already delivers in that shape.
+Production list, ranked by coverage rather than an asserted delivery block:
+first resolve the required image formats, then add optional video and image
+formats where the approved creative plan needs broader coverage. Replacing the
+two policy-limited verticals comes after that, because the campaign already
+delivers in that shape.
 
 **Handoff, so this does not become the same finding twice:** if the operator also arrived here from a spend-concentration reading, that read belongs to `money-split-review-demand-gen` and this skill supplies only the production list. Do not restate the surface split; cite it.
 

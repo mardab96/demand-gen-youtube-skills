@@ -112,6 +112,8 @@ What the account did not expose about delivery.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Four segments, three of them lookalike variants built from the same 900-member purchaser list uploaded in April. Cost per result differs by 6% across all four. Read in order. Row 1 does not fire, the segments have volume. **Row 2 fires**: the only seed is four months old, past the 90-day line. Verdict: **signal is misaimed**, and rows 3 and 4 are never reached. An earlier draft called this decorative, which was the softer of two rows that both matched.
 
 The distinction is not cosmetic. Decorative means delivery ignored your signal; misaimed means it followed a signal pointing at last year's customer. Only the second is fixed by a new seed, which is what the recommendation says. The three variants are one hypothesis, and the recommendation is a refreshed seed from the last 180 days of buyers plus an explicit decision about whether broad is acceptable while the seed rebuilds.

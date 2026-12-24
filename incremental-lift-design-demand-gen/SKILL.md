@@ -124,11 +124,22 @@ Named explicitly.
 
 ## Practical example
 
-Campaign reports 61 conversions a week; business revenue has been flat for **nine weeks** with 17% variation around its median and no promotion planned. Nine weeks clears the eight-week floor and 17% clears the 25% spread line, so the verdict is **readable**. An earlier draft of this example used six weeks, which its own entry condition rejects.
+Illustrative made-up case, not a real account.
+
+Campaign reports 61 conversions a week; business revenue has been flat for
+**nine weeks** with typical variation of 17% around its median, worst-week
+variation of 41%, and no promotion planned. Nine weeks clears the eight-week
+floor, 17% clears the 25% typical-spread line, and 41% clears the 60%
+worst-week line, so the verdict is **readable**. An earlier draft of this
+example used six weeks, which its own entry condition rejects.
 
 Design: a three-week geo holdout across two comparable regions, read on shop revenue rather than platform conversions, expected outcomes written down in advance, and a stop rule at a 20% revenue drop in the held-out region.
 
-**One platform constraint to state in the output, because the reader will hit it immediately:** Google Ads does run experiments on this campaign type, but not in the geo-holdout shape this design needs, and drafts are not available for it, so a geo split has to be built by hand as two duplicate campaigns on separate geographies. [HIPOTEZA — review 2026-11-15: confirm which experiment types Demand Gen currently supports before relying on this sentence.] That carries its own learning period and its own budget, and both belong in the cost the business is accepting. Google's own Conversion Lift study is the alternative worth asking your rep about before building it yourself; it is usually gated on spend.
+**Platform constraint to state in the output:** select only a test currently
+supported in the account's Experiments UI. If the account can support a
+human-approved geo design, a manual geo split may be considered; otherwise
+choose a supported experiment or ask the Google representative about Conversion
+Lift. State the learning period and incremental budget of any manual design.
 
 ## Guardrails
 

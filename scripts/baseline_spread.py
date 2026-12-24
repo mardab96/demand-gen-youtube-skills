@@ -37,26 +37,33 @@ def main(path):
         # produce the same message. An earlier version reported a misnamed header as
         # "only 0 usable weeks", which sent the operator off to collect more history
         # they already had.
-        if "value" not in lowered:
+        missing = [name for name in ("week", "value") if name not in lowered]
+        if missing:
             print(
-                "STOP: no column named 'value' in this file.\n"
-                f"Columns seen: {', '.join(headers) if headers else '(none)'}\n"
-                "'value' is the business outcome the test will read: revenue, orders or "
-                "leads. Rename the column and run again. This is a header problem, not "
-                "a short history.",
+                "STOP: missing required column(s): %s.\nColumns seen: %s\n"
+                "This is an export problem, not a finding about the account."
+                % (", ".join(missing), ", ".join(headers) if headers else "(none)"),
                 file=sys.stderr,
             )
             return 2
 
-        for r in reader:
+        for row_number, r in enumerate(reader, start=2):
+            week = (r.get(lowered["week"]) or "").strip().casefold()
+            if week in ("total", "totals", "grand total") or week.startswith(("total:", "total of ")):
+                # The export's own sum is not a week; read as one it looks like a
+                # huge swing and fails a quiet account.
+                print(f"NOTE: totals row left out: row {row_number}", file=sys.stderr)
+                continue
             raw = (r.get(lowered["value"]) or "").strip().replace(",", "")
             try:
                 vals.append(float(raw))
             except ValueError:
                 unreadable += 1
-
-    if unreadable:
-        print(f"Note: {unreadable} row(s) had an unreadable value and were skipped.\n")
+                print(
+                    f"STOP: unreadable value in row {row_number}; not silently skipped.",
+                    file=sys.stderr,
+                )
+                return 2
 
     if len(vals) < 4:
         # Four is a floor on this SCRIPT's arithmetic, not the skill's readability
@@ -89,7 +96,10 @@ def main(path):
     # from one extreme week. The median alone passed a history in which a single
     # week sat 300% off, and that is precisely the noise that eats a holdout result.
     if typical <= 0.25 and spread <= 0.60 and len(vals) >= 8:
-        verdict, code = "READABLE - a holdout on this baseline can clear normal noise", 0
+        verdict, code = (
+            "BASELINE PASSES NUMERIC SCREEN - assess calendar, allocation and measurement before a holdout",
+            0,
+        )
     elif typical <= 0.50 and spread <= 1.00:
         verdict, code = "NEEDS A LONGER WINDOW - run more weeks, or expect an unreadable result", 1
     else:

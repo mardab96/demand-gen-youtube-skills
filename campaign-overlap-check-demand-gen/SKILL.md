@@ -111,6 +111,8 @@ The specific test, and its cost.
 
 ## Practical example
 
+Illustrative made-up case, not a real account.
+
 Four campaigns report 212 conversions combined; the shop recorded 129 for the same closed fortnight. Demand Gen launched three weeks ago claiming 61, and the business total rose by 11 against the preceding fortnight. Branded Search volume is unchanged. Output: overlap is the working assumption, Demand Gen and remarketing named as the likely pair, and a two-week geo holdout proposed as the settlement rather than a pause.
 
 ## Guardrails
