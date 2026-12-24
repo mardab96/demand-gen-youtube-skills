@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.4] - 2026-12-24
+
+- `baseline_spread.py` now stops instead of guessing when a number has a decimal comma, such as
+  `12,50`, or when one column has both `950` and `1.100`. Before, it read 1250 and 1.1.
+  Export your file with a decimal point and no dot between thousands.
+- `lag_curve.py` reads `1.234,56` as 1234.56. Before, it was read as 1.23456.
+- `examples/conversion-lag/output.txt` now has the line about observed final conversions that
+  the script prints. The numbers are the same.
+
 ## [1.0.3] - 2026-12-24
 
 - `view-through-credit-check-demand-gen` counted some conversions twice. When a campaign has

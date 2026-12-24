@@ -25,6 +25,7 @@ Fill curve (share of the final figure visible, by age at first sight)
 
 Share visible at 1 day(s) old: 39%
 Shape of the curve: essentially flat from 1 to 7 days old, around 39%. Nothing here shows the figure filling, so the fill happens later than 7 days. Pull a wider range before trusting any plateau
+Observed final conversions across the 7 usable daily rows: 166.0; this is descriptive, not a sample-adequacy pass.
 Waiting rule: judge after 14 days
 
 View-through credit only: 38% visible at 1 day(s) old

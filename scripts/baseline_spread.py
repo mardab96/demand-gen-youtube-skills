@@ -22,12 +22,13 @@ could not be read. 1 and 2 are kept apart on purpose - a header typo must not
 read as a verdict about the account.
 """
 import csv
+import re
 import statistics
 import sys
 
 
 def main(path):
-    vals, unreadable = [], 0
+    vals, unreadable, cells = [], 0, []
     with open(path, newline="", encoding="utf-8-sig") as fh:
         reader = csv.DictReader(fh)
         headers = reader.fieldnames or []
@@ -54,9 +55,13 @@ def main(path):
                 # huge swing and fails a quiet account.
                 print(f"NOTE: totals row left out: row {row_number}", file=sys.stderr)
                 continue
-            raw = (r.get(lowered["value"]) or "").strip().replace(",", "")
+            raw = (r.get(lowered["value"]) or "").strip()
+            cells.append(raw)
             try:
-                vals.append(float(raw))
+                # 1.234,56 and 12,50 use a decimal comma; dropping it changes the value.
+                if re.search(r"\..*,|,(?!\d{3}(?!\d))[^,]*$", raw):
+                    raise ValueError(raw)
+                vals.append(float(raw.replace(",", "")))
             except ValueError:
                 unreadable += 1
                 print(
@@ -64,6 +69,13 @@ def main(path):
                     file=sys.stderr,
                 )
                 return 2
+
+    # 950 next to 1.100 in one column: the dot separates thousands.
+    if (any(re.fullmatch(r"[1-9]\d{0,2}(\.\d{3})+", c) for c in cells)
+            and any(re.fullmatch(r"[1-9]\d{0,2}", c) for c in cells)):
+        print("STOP: 'value' mixes whole numbers with values such as 1.234, so the dot looks "
+              "like a thousands separator. Export it without the dot.", file=sys.stderr)
+        return 2
 
     if len(vals) < 4:
         # Four is a floor on this SCRIPT's arithmetic, not the skill's readability

@@ -129,9 +129,9 @@ def read(path):
                 raw = (r.get(found[key]) or "").strip()
                 if raw == "":
                     return None
-                if "," in raw and "." not in raw:
-                    fractional = raw.rsplit(",", 1)[1]
-                    raw = raw.replace(",", ".") if len(fractional) <= 2 else raw.replace(",", "")
+                if raw.rfind(",") > raw.rfind("."):  # 12,50 or 1.234,56 or 1,234
+                    decimal = "." in raw or len(raw.rsplit(",", 1)[1]) <= 2
+                    raw = raw.replace(".", "").replace(",", "." if decimal else "")
                 else:
                     raw = raw.replace(",", "")
                 try:
